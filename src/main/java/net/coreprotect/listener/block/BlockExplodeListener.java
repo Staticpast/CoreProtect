@@ -59,6 +59,13 @@ public final class BlockExplodeListener extends Queue implements Listener {
                     if (blockMap.get(location) == null) {
                         Block scanBlock = world.getBlockAt(location);
                         Material scanType = scanBlock.getType();
+                        if (scanType == Material.SCAFFOLDING) {
+                            if (scanMin == 4 || block.getType() == Material.SCAFFOLDING) {
+                                BlockFadeListener.trackScaffoldingBreak(user, world, location.getBlockX(), location.getBlockY(), location.getBlockZ());
+                            }
+                            scanMin++;
+                            continue;
+                        }
                         if (BlockGroup.TRACK_ANY.contains(scanType) || BlockGroup.TRACK_TOP.contains(scanType) || BlockGroup.TRACK_TOP_BOTTOM.contains(scanType) || BlockGroup.TRACK_BOTTOM.contains(scanType) || BlockGroup.TRACK_SIDE.contains(scanType)) {
                             blockMap.put(location, scanBlock);
 
