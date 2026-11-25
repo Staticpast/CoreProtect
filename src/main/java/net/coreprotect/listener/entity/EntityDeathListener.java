@@ -708,10 +708,11 @@ public final class EntityDeathListener extends Queue implements Listener {
             return;
         }
 
+        boolean clearTracked = false;
         if (EntitySpawnTracking.isTrackedOrPendingIdentity(entity)) {
             EntityInteractionListener.flushPendingInteractions(entity);
             Queue.queueEntitySpawnRemoved(entity);
-            EntitySpawnTracking.clearTracking(entity.getUniqueId());
+            clearTracked = true;
         }
 
         if (entity instanceof ArmorStand && !(event instanceof Cancellable && ((Cancellable) event).isCancelled())) {
@@ -719,5 +720,8 @@ public final class EntityDeathListener extends Queue implements Listener {
         }
 
         logEntityDeath(entity, null);
+        if (clearTracked) {
+            EntitySpawnTracking.clearTracking(entity.getUniqueId());
+        }
     }
 }
