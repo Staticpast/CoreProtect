@@ -218,7 +218,7 @@
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>26.3.build.257-stable</version> <!-- https://repo.papermc.io/repository/maven-public/ -->
+      <version>26.3.build.273-stable</version> <!-- https://repo.papermc.io/repository/maven-public/ -->
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -288,13 +288,13 @@
     <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-core</artifactId>
-      <version>5.24.0</version>
+      <version>5.25.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.mockito</groupId>
       <artifactId>mockito-junit-jupiter</artifactId>
-      <version>5.24.0</version>
+      <version>5.25.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
