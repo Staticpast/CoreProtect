@@ -31,11 +31,11 @@ class ContainerTransactionProcess {
             return;
         }
 
-        String transactingChestId = HopperTransactionUtils.getTransactionId(location);
-        String loggingChestIdSuffix = HopperTransactionUtils.getLoggingIdSuffix(location);
-        String loggingChestId = HopperTransactionUtils.getLoggingId(user, loggingChestIdSuffix);
+        String transactingChestId = HopperTransactionUtils.getTransactionId(user, type, location);
+        String viewerGroupId = HopperTransactionUtils.getViewerGroupId(user, type, location);
+        String loggingChestId = HopperTransactionUtils.getLoggingId(user, type, location);
         HopperTransactionUtils.synchronizeTransaction(transactingChestId,
-                () -> processTransaction(preparedStmtContainer, preparedStmtItems, batchCount, type, forceData, user, inventory, location, transactingChestId, loggingChestIdSuffix, loggingChestId));
+                () -> processTransaction(preparedStmtContainer, preparedStmtItems, batchCount, type, forceData, user, inventory, location, transactingChestId, viewerGroupId, loggingChestId));
     }
 
     private static void processTransaction(PreparedStatement preparedStmtContainer, PreparedStatement preparedStmtItems, int batchCount, Material type, int forceData, String user, Object inventory,
