@@ -1,6 +1,6 @@
 # Staticpast build of CoreProtect
 
-This fork builds CoreProtect for the SuegoFaults Minecraft server (https://github.com/Staticpast/SuegoFaults). The `staticpast` branch is an upstream release tag plus the patches below.
+This fork builds CoreProtect for the SuegoFaults Minecraft server (https://suegofaults.com). The `staticpast` branch is an upstream release tag plus the patches below.
 
 ## Patches on top of the upstream tag
 
