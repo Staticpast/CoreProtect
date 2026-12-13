@@ -5,11 +5,16 @@ This fork builds CoreProtect for the SuegoFaults Minecraft server (https://suego
 ## Patches on top of the upstream tag
 
 - `pom.xml` `project.branch = staticpast`: CoreProtect disables itself when the branch is empty. The name must not contain `-dev`, because a `-dev` branch skips the database upgrade scripts.
-- Dependencies: Paper API build 277, HikariCP 7.1.0, FastAsyncWorldEdit 2.16.3, AdvancedChestsAPI 3.3, and the newest Maven plugins. Only what changes the JAR or the compile moves. The test libraries and log4j stay at the versions of v25.0: the repository has no tests, and the JAR does not include log4j because the server gives it. The DuckDB and ClickHouse drivers stay at the versions of v25.0 (DuckDB 1.4.5.0, clickhouse-jdbc 0.10.0), because a new major or minor version can change the storage format or the protocol. `.github/dependabot.yml` ignores these libraries.
+- Dependencies: Paper API 26.4 build 65 (alpha), HikariCP 7.1.0, FastAsyncWorldEdit 2.16.3, AdvancedChestsAPI 3.3, and the newest Maven plugins. Only what changes the JAR or the compile moves. The test libraries and log4j stay at the versions of v25.0: the repository has no tests, and the JAR does not include log4j because the server gives it. The DuckDB and ClickHouse drivers stay at the versions of v25.0 (DuckDB 1.4.5.0, clickhouse-jdbc 0.10.0), because a new major or minor version can change the storage format or the protocol. `.github/dependabot.yml` ignores these libraries.
 - Upstream fixes from `master` that v25.0 does not have:
   - `4e216f3d`: a partial item pickup logs the amount picked up, not the full stack.
   - `42207e9f`: a block formation that another plugin cancels is not logged.
   - `06ee3210`: a rollback removes an armor stand at its recorded block, also when it stands on a block lower than a full block, such as a slab or farmland.
+- Minecraft 26.4, a small version of upstream commit `61e0fab5`. Drop it when the base tag has that commit.
+  - `ConfigHandler.LATEST_VERSION` 26.3 -> 26.4.
+  - `Bukkit_v26_4`: icicles and ice crystals break with the block they are attached to.
+  - Falling icicles and thrown ice balls are handled like pointed dripstone and snowballs.
+  - Brittle ice that breaks is logged as `#brittle_ice`. Upstream also finds the player or mob that stood on it. That part needs code that v25.0 does not have.
 - `README.md` describes this build: an unofficial build, how it differs from upstream, its releases and where to report bugs. It keeps the credits and the licence notice of upstream.
 - No `.github/FUNDING.yml` or `.github/stale.yml`. They are for the upstream project.
 - `.github/workflows/build.yml` builds the `staticpast` branch. Each action is pinned to a commit SHA, the token can only read, and the checkout keeps no credentials.
