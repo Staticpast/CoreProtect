@@ -96,7 +96,7 @@ public class ConfigHandler extends Queue {
     public static final String JAVA_VERSION = "11.0";
     public static final String MINECRAFT_VERSION = "1.16.5";
     public static final String PATCH_VERSION = "25.0";
-    public static final String LATEST_VERSION = "26.3";
+    public static final String LATEST_VERSION = "26.4";
     private static final String DEFAULT_SQLITE_DATABASE = "database.db";
     public static String path = "plugins/CoreProtect/";
     public static String sqlite = DEFAULT_SQLITE_DATABASE;

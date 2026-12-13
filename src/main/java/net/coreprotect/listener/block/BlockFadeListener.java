@@ -91,6 +91,14 @@ public final class BlockFadeListener extends Queue implements Listener {
             String user = consumeScaffoldingBreaker(world, block.getX(), block.getY(), block.getZ());
             BlockBreakListener.processBlockBreak(null, user, block, true, BlockUtil.NONE);
         }
+        else if (type.name().equals("BRITTLE_ICE")) {
+            // Each crack is also a fade event. Log only the break.
+            if (event.getNewState().getType() == type || !Config.getConfig(world).ENTITY_CHANGE) {
+                return;
+            }
+
+            BlockBreakListener.processBlockBreak(null, "#brittle_ice", block, true, BlockUtil.NONE);
+        }
     }
 
 }
