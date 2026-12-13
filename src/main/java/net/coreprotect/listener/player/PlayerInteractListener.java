@@ -642,6 +642,10 @@ public final class PlayerInteractListener extends Queue implements Listener {
                 catch (Exception e) {
                     // not running MC 1.21+
                 }
+                Material iceBall = Material.getMaterial("ICE_BALL"); // MC 26.4+
+                if (iceBall != null) {
+                    entityBlockTypes.add(iceBall);
+                }
                 ItemStack handItem = null;
                 ItemStack mainHand = player.getInventory().getItemInMainHand();
                 ItemStack offHand = player.getInventory().getItemInOffHand();

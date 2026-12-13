@@ -147,7 +147,7 @@ public final class EntityChangeBlockListener extends Queue implements Listener {
 
     private static boolean isTrackedFallingAttachment(Material type) {
         String name = type.name();
-        return name.equals("POINTED_DRIPSTONE") || name.equals("SULFUR_SPIKE");
+        return name.equals("POINTED_DRIPSTONE") || name.equals("SULFUR_SPIKE") || name.equals("ICICLE");
     }
 
 }
