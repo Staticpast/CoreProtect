@@ -26,7 +26,7 @@ The first line of each release note gives the newest Minecraft version that the 
 ## Requirements
 
 - Minecraft 1.16.5 up to the version in the release note.
-- Paper or Folia. Upstream also supports Spigot and other Bukkit servers. This build is tested only on Paper 26.3.
+- Paper or Folia. Upstream also supports Spigot and other Bukkit servers. This build is tested only on Paper 26.3 and 26.4.
 - Java 11 or later. The Minecraft version can need a newer Java: Minecraft 26.x needs Java 25.
 
 ## Documentation
